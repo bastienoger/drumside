@@ -109,7 +109,7 @@
     <div class="eyebrow">Privacy Policy</div>
     <h1>Your data, in plain terms</h1>
     <p class="lede">DrumSide is a drum practice app. This page explains what it collects, what stays only on your phone, why we use each piece of data, how long we keep it, and the rights you have over it.</p>
-    <p class="updated">Effective 18 November 2026 · Applies to the DrumSide app on Android and iOS</p>
+    <p class="updated">Effective 30 December 2026 · Applies to the DrumSide app on Android and iOS, the web app and the drumside.app site</p>
   </div>
 
   <nav class="toc" aria-label="Sections">
@@ -118,6 +118,7 @@
     <a href="#device">On your device</a>
     <a href="#account">Your account</a>
     <a href="#community">Community</a>
+    <a href="#scoreboards">Scoreboards</a>
     <a href="#premium">Premium</a>
     <a href="#legal">Legal bases</a>
     <a href="#retention">Retention</a>
@@ -133,8 +134,8 @@
     <ul>
       <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Practice works entirely offline. Without a profile, your saved patterns, favorites, tempos and streaks stay on your device. With a profile, they are also backed up to your account so you can restore them on a new phone. You can turn this off.</span></li>
       <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A profile is optional. If you create one, we store your email and display name so your account, purchases and shared grooves stay tied to you.</span></li>
-      <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sharing a groove in the Community makes that pattern and your display name visible to other DrumSide users.</span></li>
-      <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DrumSide Premium is billed by Google Play or the App Store. We never see your card details.</span></li>
+      <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sharing a groove in the Community makes that pattern and your display name visible to other DrumSide users. If you join the scoreboards, the name you choose there, your scores and your level are public too.</span></li>
+      <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DrumSide Premium is billed by Google Play, the App Store or, in the web app, Stripe. We never see your card details.</span></li>
       <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No ads, no ad tracking, no analytics SDK, and we never sell your data. When the app crashes, it sends a crash report so we can fix it. It also adds 1 to anonymous daily totals, like &ldquo;opened the app today&rdquo;, with no ID attached. You can turn either off.</span></li>
       <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>You can delete your account and everything tied to it at any time, from the app or by email.</span></li>
     </ul>
@@ -154,15 +155,19 @@
         <thead><tr><th>If you use…</th><th>We collect</th><th>Stored</th></tr></thead>
         <tbody>
           <tr><td>Just practicing, no profile</td><td>Nothing leaves your phone, apart from crash reports and anonymous usage counts (below)</td><td><span class="pill local">device only</span></td></tr>
-          <tr><td>Creating a profile</td><td>Email address, display name, password (stored hashed), or your Google account ID, name, email and profile photo if you sign in with Google</td><td><span class="pill cloud">Firebase Auth</span></td></tr>
+          <tr><td>Creating a profile</td><td>Email address, display name, password (stored hashed), or, if you sign in with Google, Apple, Facebook or Microsoft, the account ID, name, email and profile photo that service shares with us (Apple shares no photo and lets you hide your email). A guest profile has only a random account ID</td><td><span class="pill cloud">Firebase Auth</span></td></tr>
           <tr><td>Practice tracking, Studio patterns (no profile, or backup turned off)</td><td>Levels, streaks, saved grooves and fills, tempos, favorites</td><td><span class="pill local">device only</span></td></tr>
           <tr><td>Account backup (with a profile, on unless you turn it off)</td><td>A copy of your practice data: saved items, tempos, Studio patterns, practice minutes, levels and streaks, practice settings, and a random ID for the phone that made the backup</td><td><span class="pill cloud">Cloud Firestore</span></td></tr>
           <tr><td>Sharing to the Community</td><td>The pattern itself, your display name, votes you cast</td><td><span class="pill cloud">Cloud Firestore</span></td></tr>
+          <tr><td>Joining the scoreboards (weekly league, daily challenge, friends leagues, Drum Royale)</td><td>The public name you choose, your points, scores, level, rank and wins, how your drummer looks in Drum Royale, and the friends leagues you create or join, with your account ID</td><td><span class="pill cloud">Cloud Firestore</span></td></tr>
           <tr><td>Reporting a shared pattern</td><td>The pattern ID, the reason you give, your account ID (never shown to other users)</td><td><span class="pill cloud">Cloud Firestore</span></td></tr>
-          <tr><td>DrumSide Premium</td><td>An app user ID, subscription status and purchase history. Never your card or payment details</td><td><span class="pill cloud">RevenueCat</span></td></tr>
+          <tr><td>DrumSide Premium</td><td>An app user ID, subscription status and purchase history. In the web app, also the email and billing details you enter at checkout, which go to RevenueCat and Stripe. We never see your card number</td><td><span class="pill cloud">RevenueCat, Stripe (web)</span></td></tr>
           <tr><td>Practice reminders</td><td>Nothing sent anywhere. Reminders are scheduled locally by your phone</td><td><span class="pill local">device only</span></td></tr>
-          <tr><td>Crash reports (on unless you turn them off in You → Send crash reports)</td><td>When the app crashes or hits an error: what went wrong and where in the app's code, the phone model, Android or iOS version, app version, free memory and disk space, and a random installation ID. Never your name, email, account or what you play</td><td><span class="pill cloud">Firebase Crashlytics</span></td></tr>
-          <tr><td>Anonymous usage counts (on unless you turn them off in You → Send anonymous usage counts)</td><td>A +1 on shared daily totals for all users together, at most once a day or once per install for each step: opened the app, opened it from a notification, practised, started the free 5-minute session, finished onboarding, skipped it or left it straight for the app, picked the beginner level, first practice, first completed session, saw the Premium page, started Premium, turned reminders on or was refused notifications, came back 1, 2, 3, 7 or 30 days after installing, practised the day after installing. No account, no device or installation ID, nothing you play. Only the totals are stored</td><td><span class="pill cloud">Cloud Firestore</span></td></tr>
+          <tr><td>News and offers (phones only, if you allow notifications; on unless you turn off News and offers)</td><td>A notification token for your phone, your app language, and whether to send you offers (not sent to Premium subscribers)</td><td><span class="pill cloud">Firebase Cloud Messaging</span></td></tr>
+          <tr><td>Translating a shared groove</td><td>Nothing you read or write. The text is translated on your phone, which downloads the language pack from Google the first time</td><td><span class="pill local">device only</span></td></tr>
+          <tr><td>The web app and drumside.app</td><td>Your IP address and browser type, which any website needs to answer you. No cookies for advertising or tracking. Your settings, practice data and sign-in are kept in your browser's storage</td><td><span class="pill cloud">Cloudflare</span></td></tr>
+          <tr><td>Crash reports (phones only, on unless you turn them off in You → Send crash reports)</td><td>When the app crashes or hits an error: what went wrong and where in the app's code, the phone model, Android or iOS version, app version, free memory and disk space, and a random installation ID. Never your name, email, account or what you play</td><td><span class="pill cloud">Firebase Crashlytics</span></td></tr>
+          <tr><td>Anonymous usage counts (on unless you turn them off in You → Send anonymous usage counts)</td><td>A +1 on shared daily totals for all users together, at most once a day or once per install for each step: opened the app, opened it from a notification, practised, started the free 5-minute session, finished onboarding, skipped it or left it straight for the app, picked the beginner level, first practice, first completed session, saw the Premium page, started Premium, turned reminders on or was refused notifications, came back 1, 2, 3, 7 or 30 days after installing, practised the day after installing, and which features were used (for example the league, Drum Royale, programs or Jam). No account, no device or installation ID, nothing you play. Only the totals are stored</td><td><span class="pill cloud">Cloud Firestore</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -185,7 +190,8 @@
   <section class="card" id="account">
     <h2><span class="num">04</span> Your account</h2>
     <p class="intro">A profile is optional. It lets your Premium subscription and community activity follow you if you change phones.</p>
-    <p>Signing up with email stores that email address, a display name you choose, and a securely hashed password, handled by Google's Firebase Authentication. Signing up with Google shares your Google account's name, email and profile photo with us.</p>
+    <p>Signing up with email stores that email address, a display name you choose, and a securely hashed password, handled by Google's Firebase Authentication. Signing in with Google, Apple, Facebook or Microsoft shares that account's name, email and, where there is one, profile photo with us. We never see that account's password and never post anything there.</p>
+    <p>You can also start as a guest. A guest profile has no name or email, only a random account ID kept on your device or in your browser.</p>
     <p>We use this only to identify your account, show your display name on grooves you share, and send account email (verification, password reset). We never send marketing email.</p>
   </section>
 
@@ -198,13 +204,21 @@
       <li>You can remove your own shared pattern at any time from the Community screen</li>
       <li>Reporting a pattern sends its ID and your reason to us. Other users never see who reported it</li>
     </ul>
+    <h3 id="scoreboards">Scoreboards and Drum Royale</h3>
+    <p>The scoreboards are optional. You join them yourself, with a name you choose, and you can leave at any time.</p>
+    <ul>
+      <li>Your scoreboard name, points, daily challenge scores and level are public, and so are your Drum Royale results, rank, wins and drummer's look</li>
+      <li>Anyone with a friends league's code can see its name and its members' names</li>
+      <li>Leaving the scoreboards removes you from the current boards and from the friends leagues you joined on that phone. Results of finished weeks and past Royales stay until you delete your account or ask us to remove them</li>
+    </ul>
   </section>
 
   <section class="card" id="premium">
     <h2><span class="num">06</span> Payments and DrumSide Premium</h2>
-    <p class="intro">Subscriptions are billed entirely by Google Play or Apple's App Store. DrumSide never handles or stores your payment details.</p>
+    <p class="intro">Subscriptions are billed by Google Play, Apple's App Store or, in the web app, Stripe. DrumSide never handles or stores your payment details.</p>
     <p>We use RevenueCat to check which subscription is active on your account across devices. RevenueCat receives an app user ID and your DrumSide purchase history. If you're signed in, that ID is your DrumSide account ID, so Premium can follow you to a new phone. RevenueCat never receives your name, email or card number from us.</p>
-    <p>You manage or cancel your subscription in your Google Play or App Store subscription settings. The Premium screen in the app links there.</p>
+    <p>In the web app, you pay on a checkout page run by RevenueCat and Stripe. They receive the email and payment details you enter there. We can see the email and what you bought, but not your card number.</p>
+    <p>You manage or cancel your subscription in your Google Play or App Store subscription settings or, if you paid in the web app, in Stripe's customer portal. The Premium screen in the app links there.</p>
   </section>
 
   <section class="card" id="legal">
@@ -216,6 +230,10 @@
         <tbody>
           <tr><td>Creating and running your account, signing you in, account email</td><td>Performance of our contract with you (GDPR art. 6(1)(b))</td></tr>
           <tr><td>Publishing grooves you choose to share, and your votes</td><td>Performance of our contract with you (art. 6(1)(b))</td></tr>
+          <tr><td>Showing your name, scores and rank on the scoreboards you join</td><td>Performance of our contract with you (art. 6(1)(b))</td></tr>
+          <tr><td>Selling Premium in the web app</td><td>Performance of our contract with you (art. 6(1)(b))</td></tr>
+          <tr><td>News and offers notifications</td><td>Your consent (art. 6(1)(a)), given by allowing notifications. You can withdraw it at any time with the News and offers switch or in your phone's settings</td></tr>
+          <tr><td>Answering requests to the web app and the site, and keeping them secure</td><td>Our legitimate interest in a site that works (art. 6(1)(f))</td></tr>
           <tr><td>Checking your Premium subscription across devices</td><td>Performance of our contract with you (art. 6(1)(b))</td></tr>
           <tr><td>Backing up your practice data to your account and restoring it</td><td>Performance of our contract with you (art. 6(1)(b))</td></tr>
           <tr><td>Crash reports, to find and fix bugs</td><td>Our legitimate interest in an app that works (art. 6(1)(f)). You can turn them off at any time</td></tr>
@@ -232,27 +250,37 @@
     <ul>
       <li><b>Account data</b> (email, display name, sign-in details): until you delete your account.</li>
       <li><b>Shared grooves and votes</b>: until you remove them or delete your account.</li>
+      <li><b>Scoreboard names, scores and ranks</b>: until you delete your account. Leaving the scoreboards removes the current ones.</li>
+      <li><b>Notification token</b>: until you uninstall the app or Google replaces it. Turning News and offers off stops its use.</li>
       <li><b>Reports</b>: until they're reviewed, then up to 12 months to handle repeat abuse, then deleted.</li>
-      <li><b>Subscription records</b> at RevenueCat: while your account exists, then as long as tax and accounting law requires.</li>
+      <li><b>Subscription records</b> at RevenueCat and, for web purchases, Stripe: while your account exists, then as long as tax and accounting law requires.</li>
       <li><b>Account backup</b>: until you delete your account. Turning backup off stops updating it.</li>
       <li><b>Crash reports</b>: 90 days, then deleted automatically by Crashlytics.</li>
       <li><b>Anonymous usage counts</b>: daily totals with nothing that points to a person, kept as long as they are useful.</li>
       <li><b>On-device data</b>: until you delete it or uninstall the app.</li>
     </ul>
-    <p>When you delete your account, your account data, backup, shared grooves and votes are removed from our systems. Requests by email are handled within 7 days.</p>
+    <p>When you delete your account, your account data, backup, shared grooves, votes, scores and ranks are removed from our systems. The up and down counts of a finished week stay, without saying who voted. A vote on a groove that its author has since removed stays as an entry under your old account ID, which no longer leads to you and which nobody else can read. Requests by email are handled within 7 days.</p>
+    <p>Versions of the app up to 3.0 can leave shared grooves, votes or older scores behind. If you deleted your account with one of them, email us and we'll remove what is left within 7 days.</p>
   </section>
 
   <section class="card" id="sharing">
     <h2><span class="num">09</span> Who else processes this data</h2>
-    <p class="intro">We don't sell data, and we don't run ads or an analytics service. The only outside services are the ones that make accounts, the community, Premium, crash reports and the anonymous usage counts work. They act as our processors.</p>
+    <p class="intro">We don't sell data, and we don't run ads or an analytics service. The only outside services are the ones that make accounts, the community, the scoreboards, Premium, notifications, the website, crash reports and the anonymous usage counts work. They act as our processors.</p>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Service</th><th>Used for</th><th>Their policy</th></tr></thead>
         <tbody>
-          <tr><td>Google Firebase (Authentication and Cloud Firestore)</td><td>Accounts, sign-in, community storage, account backup, anonymous usage totals</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td></tr>
+          <tr><td>Google Firebase (Authentication and Cloud Firestore)</td><td>Accounts, sign-in, community and scoreboard storage, account backup, anonymous usage totals</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td></tr>
           <tr><td>Google Firebase Crashlytics</td><td>Crash reports</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td></tr>
+          <tr><td>Google Firebase Cloud Messaging</td><td>News and offers notifications</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td></tr>
+          <tr><td>Google Firebase App Check, with Google Play Integrity or Apple App Attest</td><td>Checking that requests come from the real app, on phones</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td></tr>
           <tr><td>Google Sign-In</td><td>Signing in with a Google account</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td></tr>
-          <tr><td>RevenueCat</td><td>Subscription status across devices</td><td><a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></td></tr>
+          <tr><td>Sign in with Apple</td><td>Signing in with an Apple account</td><td><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></td></tr>
+          <tr><td>Facebook Login (web app)</td><td>Signing in with a Facebook account</td><td><a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">facebook.com/privacy/policy</a></td></tr>
+          <tr><td>Microsoft account</td><td>Signing in with a Microsoft account</td><td><a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">privacy.microsoft.com</a></td></tr>
+          <tr><td>Stripe</td><td>Payments for Premium in the web app</td><td><a href="https://stripe.com/privacy" target="_blank" rel="noopener">stripe.com/privacy</a></td></tr>
+          <tr><td>Cloudflare</td><td>Hosting the web app and drumside.app</td><td><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a></td></tr>
+          <tr><td>RevenueCat</td><td>Subscription status across devices, and checkout in the web app</td><td><a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></td></tr>
           <tr><td>Google Play / Apple App Store</td><td>Billing for DrumSide Premium</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a> / <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple</a></td></tr>
         </tbody>
       </table>
@@ -262,7 +290,7 @@
 
   <section class="card" id="transfers">
     <h2><span class="num">10</span> Transfers outside the EU</h2>
-    <p>Google and RevenueCat may process data in the United States and other countries outside the European Economic Area. These transfers are covered by the safeguards those providers offer, such as the EU–U.S. Data Privacy Framework and the European Commission's Standard Contractual Clauses.</p>
+    <p>Google, Apple, Meta (Facebook), Microsoft, RevenueCat, Stripe and Cloudflare may process data in the United States and other countries outside the European Economic Area. These transfers are covered by the safeguards those providers offer, such as the EU–U.S. Data Privacy Framework and the European Commission's Standard Contractual Clauses.</p>
   </section>
 
   <section class="card" id="rights">
@@ -272,15 +300,15 @@
       <li><b>Access and portability</b>: get a copy of the account data we hold, in a common format</li>
       <li><b>Correction</b>: fix your display name in the app, or ask us to correct anything else</li>
       <li><b>Deletion</b>: delete your account in the app, or ask us by email</li>
-      <li><b>Objection and restriction</b>: object to, or ask us to limit, uses based on our legitimate interest. For crash reports or usage counts, just turn off You → Send crash reports or You → Send anonymous usage counts</li>
+      <li><b>Objection and restriction</b>: object to, or ask us to limit, uses based on our legitimate interest. For crash reports or usage counts, just turn off You → Send crash reports or You → Send anonymous usage counts. For news and offers, turn off News and offers</li>
       <li><b>Complaint</b>: you can complain to your data protection authority. In France, that's the CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>)</li>
     </ul>
     <h3>Delete your account</h3>
-    <p>Profile → Account → Delete account removes your sign-in, email, display name, shared grooves and votes from our systems. You can also ask by email. See the <a href="https://bastienoger.github.io/drumside/delete-account.html" target="_blank" rel="noopener">account deletion page</a> for details.</p>
+    <p>Profile → Account → Delete account removes your sign-in, email, display name, backup, shared grooves, votes, scores and ranks from our systems. You can also ask by email. See the <a href="https://bastienoger.github.io/drumside/delete-account.html" target="_blank" rel="noopener">account deletion page</a> for details.</p>
     <h3>Delete a shared pattern</h3>
     <p>Open it from the Community tab and choose Remove. It disappears from every user's app.</p>
     <h3>Delete everything local</h3>
-    <p>Uninstalling DrumSide removes all on-device data. We never received it, so there's nothing for us to delete.</p>
+    <p>Uninstalling DrumSide removes all on-device data. In a browser, clear the site data for drumside.app. If you have a profile, its backup stays in your account until you delete the account.</p>
     <p>We answer rights requests within one month.</p>
   </section>
 
@@ -305,7 +333,7 @@
     <p>Bastien Oger, France</p>
   </section>
 
-  <footer>DrumSide, your drum practice partner. This policy covers the DrumSide app only. See also the <a href="terms.html">Terms of Use</a>.</footer>
+  <footer>DrumSide, your drum practice partner. This policy covers the DrumSide app, the web app and drumside.app. See also the <a href="terms.html">Terms of Use</a>.</footer>
 </div>
 
 <script>
